@@ -10,7 +10,8 @@ NAME = mixword
 CC	=	epiclang
 CFLAGS = -W -Wall -Wextra -Iinclude
 
-SRC 	= 	src/main.c 
+SRC 	= 	src/main.c \
+		src/parse_data.c
 
 OBJ = 	$(SRC:.c=.o)
 

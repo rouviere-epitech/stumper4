@@ -9,8 +9,9 @@
 
 int main(int argc, char **argv)
 {
-    (void)argv;
     if (argc < 3 || argc > 5)
+        return ERROR;
+    if (parse_data(argv) != 0)
         return ERROR;
     return SUCCESS;
 }

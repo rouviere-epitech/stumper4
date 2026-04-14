@@ -10,4 +10,6 @@
     #define SUCCESS 0
     #define ERROR 84
 
+int parse_data(char *argv[]);
+
 #endif /* MY */
