@@ -8,6 +8,15 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+static void free_array(char **array)
+{
+    if (!array)
+        return;
+    for (int i = 0; array[i]; i++)
+        free(array[i]);
+    free(array);
+}
+
 static char **array_grid(int side)
 {
     char **array = malloc(sizeof(char *) * side);
@@ -20,27 +29,39 @@ static char **array_grid(int side)
     return array;
 }
 
+static int fill_grid(char **array, char **grid_array)
+{
+    if (!array || !grid_array) {
+        if (array)
+            free_array(array);
+        if (grid_array)
+            free_array(grid_array);
+        return ERROR;
+    }
+    free_array(grid_array);
+    free_array(array);
+    return SUCCESS;
+}
+
 static int array_words(char **array, int side, int count)
 {
     char **grid_array = NULL;
 
     if (printf("%d/%d words inserted in the grid.\n", count, count) < 0) {
-        free(array);
+        free_array(array);
         return ERROR;
     }
     grid_array = array_grid(side);
     if (!grid_array) {
-        free(array);
+        free_array(array);
         return ERROR;
     }
     if (print_plus(side) != SUCCESS || print_plus(side) != SUCCESS) {
-        free(array);
-        free(grid_array);
+        free_array(array);
+        free_array(grid_array);
         return ERROR;
     }
-    free(array);
-    free(grid_array);
-    return SUCCESS;
+    return fill_grid(array, grid_array);
 }
 
 int buffer_to_array(char *buffer, int side)
@@ -54,9 +75,7 @@ int buffer_to_array(char *buffer, int side)
     free(buffer);
     if (!array)
         return ERROR;
-    for (int i = 0; array[i]; ++i) {
-        free(array[i]);
+    for (int i = 0; array[i]; ++i)
         ++count;
-    }
     return array_words(array, side, count);
 }
