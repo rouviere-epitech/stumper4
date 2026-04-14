@@ -22,8 +22,10 @@ int check_data(char *file, int side)
     if (!buffer)
         return ERROR;
     for (int i = 0; buffer[i] != '\0'; ++i) {
-        if (lower_case(buffer[i]) == ERROR)
+        if (lower_case(buffer[i]) == ERROR) {
+            free(buffer);
             return ERROR;
+        }
     }
-    return SUCCESS;
+    return buffer_to_array(buffer);
 }
