@@ -15,7 +15,8 @@ SRC 	= 	src/main.c \
 		lib/lower_case.c \
 		lib/my_putchar.c \
 		lib/my_putstr.c \
-		lib/my_strlen.c
+		lib/my_strlen.c \
+		src/check_data.c
 
 OBJ = 	$(SRC:.c=.o)
 

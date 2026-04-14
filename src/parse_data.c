@@ -12,7 +12,7 @@
 
 int parse_data(char *argv[])
 {
-    int side = 0;
+    int side = 8;
     char *file = NULL;
 
     for (int i = 1; argv[i]; i++) {
@@ -28,5 +28,7 @@ int parse_data(char *argv[])
         }
         return ERROR;
     }
+    if (check_data(file, side) != 0)
+        return ERROR;
     return SUCCESS;
 }

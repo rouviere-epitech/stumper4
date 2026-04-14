@@ -15,4 +15,6 @@ int my_putchar(char c);
 int my_putstr(char const *str);
 int my_strlen(char const *str);
 int lower_case(char c);
+int check_data(char *file, int side);
+
 #endif /* MY */

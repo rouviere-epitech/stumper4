@@ -6,6 +6,7 @@
 */
 
 #include "my.h"
+#include <unistd.h>
 
 int my_putchar(char c)
 {
