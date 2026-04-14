@@ -4,6 +4,9 @@
 ** File description:
 ** Returns the length of a string
 */
+
+#include "my.h"
+
 int my_strlen(char const *str)
 {
     int size = 0;
