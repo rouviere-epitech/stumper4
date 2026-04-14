@@ -24,7 +24,7 @@ static char **array_grid(int side)
     if (!array)
         return NULL;
     for (int i = 0; i < side; ++i) {
-        array[i] = malloc(sizeof(char) * side + 1);
+        array[i] = malloc(sizeof(char) * side);
     }
     return array;
 }
