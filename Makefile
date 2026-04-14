@@ -5,13 +5,12 @@
 ## Configuration file to automate program compilation.
 ##
 
-NAME = 
+NAME = test 
 
 CC	=	epiclang
 CFLAGS = -W -Wall -Wextra -Iinclude
 
-SRC 	= 	src/main.c \
-		src/parse_file.c
+SRC 	= 	src/main.c 
 
 OBJ = 	$(SRC:.c=.o)
 
