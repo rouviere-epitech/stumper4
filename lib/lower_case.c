@@ -9,7 +9,7 @@
 
 int lower_case(char c)
 {
-    if (c < 'a' || c > 'z')
+    if ((c < 'a' || c > 'z') && c != '\n')
         return ERROR;
     return SUCCESS;
 }

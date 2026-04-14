@@ -9,11 +9,21 @@
 
 int check_data(char *file, int side)
 {
+    char *buffer = NULL;
+
     if (!file)
         return ERROR;
     if (side < 1) {
         free(file);
         return ERROR;
+    }
+    buffer = parse_file(file);
+    free(file);
+    if (!buffer)
+        return ERROR;
+    for (int i = 0; buffer[i] != '\0'; ++i) {
+        if (lower_case(buffer[i]) == ERROR)
+            return ERROR;
     }
     return SUCCESS;
 }
