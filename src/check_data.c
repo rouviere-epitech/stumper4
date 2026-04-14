@@ -27,5 +27,5 @@ int check_data(char *file, int side)
             return ERROR;
         }
     }
-    return buffer_to_array(buffer);
+    return buffer_to_array(buffer, side);
 }

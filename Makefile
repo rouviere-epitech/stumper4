@@ -19,7 +19,8 @@ SRC 	= 	src/main.c \
 		src/check_data.c \
 		src/parse_file.c \
 		lib/str_to_word_array.c \
-		src/buffer_to_array.c
+		src/buffer_to_array.c \
+		src/print_plus.c
 
 OBJ = 	$(SRC:.c=.o)
 

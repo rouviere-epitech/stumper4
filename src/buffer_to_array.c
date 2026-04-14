@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-int buffer_to_array(char *buffer)
+int buffer_to_array(char *buffer, int side)
 {
     char **array = NULL;
     int count = 0;
@@ -24,6 +24,8 @@ int buffer_to_array(char *buffer)
         ++count;
     }
     free(array);
-    printf("%d", count);
+    printf("%d/%d words inserted in the grid.\n", count, count);
+    if (print_plus(side) != SUCCESS || print_plus(side) != SUCCESS)
+        return ERROR;
     return SUCCESS;
 }
