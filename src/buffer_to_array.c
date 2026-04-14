@@ -8,6 +8,41 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+static char **array_grid(int side)
+{
+    char **array = malloc(sizeof(char *) * side);
+
+    if (!array)
+        return NULL;
+    for (int i = 0; i < side; ++i) {
+        array[i] = malloc(sizeof(char) * side + 1);
+    }
+    return array;
+}
+
+static int array_words(char **array, int side, int count)
+{
+    char **grid_array = NULL;
+
+    if (printf("%d/%d words inserted in the grid.\n", count, count) < 0) {
+        free(array);
+        return ERROR;
+    }
+    grid_array = array_grid(side);
+    if (!grid_array) {
+        free(array);
+        return ERROR;
+    }
+    if (print_plus(side) != SUCCESS || print_plus(side) != SUCCESS) {
+        free(array);
+        free(grid_array);
+        return ERROR;
+    }
+    free(array);
+    free(grid_array);
+    return SUCCESS;
+}
+
 int buffer_to_array(char *buffer, int side)
 {
     char **array = NULL;
@@ -23,9 +58,5 @@ int buffer_to_array(char *buffer, int side)
         free(array[i]);
         ++count;
     }
-    free(array);
-    printf("%d/%d words inserted in the grid.\n", count, count);
-    if (print_plus(side) != SUCCESS || print_plus(side) != SUCCESS)
-        return ERROR;
-    return SUCCESS;
+    return array_words(array, side, count);
 }
