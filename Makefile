@@ -5,7 +5,7 @@
 ## Configuration file to automate program compilation.
 ##
 
-NAME = test 
+NAME = mixword 
 
 CC	=	epiclang
 CFLAGS = -W -Wall -Wextra -Iinclude

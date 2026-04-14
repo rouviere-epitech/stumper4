@@ -5,7 +5,12 @@
 ** main
 */
 
-int main(void)
+#include "my.h"
+
+int main(int argc, char **argv)
 {
-    return 0;
+    (void)argv;
+    if (argc < 3 || argc > 5)
+        return ERROR;
+    return SUCCESS;
 }
